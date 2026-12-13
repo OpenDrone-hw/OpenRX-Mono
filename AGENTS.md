@@ -50,7 +50,9 @@ unused. LR1121 DIO5/DIO6 drive U4 RXEN/TXEN and DIO7/DIO8 drive U5 V1/V2.
 | GND (TP4) | GND | - | Ground |
 | BOOT (TP5) | BOOT | GPIO9 | UART download mode when held low at power-up |
 
-Radio SPI is SCK/MOSI/MISO on GPIO6/4/5; NSS/RST/BUSY/DIO1 are GPIO7/2/3/1.
+Radio SPI uses GPIO6/4/5 for SCK/MOSI/MISO and GPIO7 for NSS (LR1121 DIO1).
+Reset and BUSY use GPIO2 and GPIO3. The interrupt on GPIO1 is LR1121 DIO9,
+called `radio_dio1` in the ExpressLRS layout.
 The RGB status LED is GPIO8 in GRB order.
 
 ## Layout rules
