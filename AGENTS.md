@@ -44,8 +44,8 @@ unused. LR1121 DIO5/DIO6 drive U4 RXEN/TXEN and DIO7/DIO8 drive U5 V1/V2.
 
 | Pad | Net | ESP32-C3 | Function |
 |---|---|---|---|
-| RX (TP1) | U0RXD | GPIO20 | CRSF serial input |
-| TX (TP2) | U0TXD | GPIO21 | CRSF telemetry output |
+| RX (TP1) | U0RXD | GPIO20 | CRSF telemetry from the controller |
+| TX (TP2) | U0TXD | GPIO21 | CRSF channel data to the controller |
 | 5V (TP3) | +5V | - | Supply input |
 | GND (TP4) | GND | - | Ground |
 | BOOT (TP5) | BOOT | GPIO9 | UART download mode when held low at power-up |
@@ -61,16 +61,19 @@ switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
 
-ExpressLRS target `Unified_ESP32C3_LR1121_RX`, platform `esp32-c3`, minimum
-version 3.5.0. Upload methods are UART, Wi-Fi and Betaflight passthrough. The
-authoritative GPIO, RF-switch table and power values are in
-`firmware/OpenRX Mono LR1121.json`.
+The [local target entries](firmware/targets_entries.json) specify
+`Unified_ESP32C3_LR1121_RX` on `esp32-c3` with `min_version` 3.5.0.
+Check the [upstream device list](https://github.com/ExpressLRS/Targets/blob/master/targets.json)
+for Configurator support.
 
-EU build (target key `mono_eu`): `firmware/OpenRX Mono LR1121 EU.json`, the same
-pins with one power level per band: 2.4 GHz chip setting -17 dBm into the
-RFX2401C (5 dBm conducted), 868 MHz chip setting 12 dBm (10 dBm conducted).
-Built with `Regulatory_Domain_EU_CE_2400` and domain `eu_868`. Both conducted
-levels are to be confirmed by measurement.
+- [Standard layout](firmware/OpenRX%20Mono%20LR1121.json) (`opendrone.rx_dual.mono`) lists four LR1121 settings per band.
+  Sub-GHz uses 12, 16, 19 or 22 dBm. The 2.4 GHz settings are −12, −9, −6 and −2 dBm.
+- [EU layout](firmware/OpenRX%20Mono%20LR1121%20EU.json) (`opendrone.rx_dual.mono_eu`) sets the LR1121 to
+  12 dBm for sub-GHz and −17 dBm for 2.4 GHz.
+
+Verify `Regulatory_Domain_EU_CE_2400` and `eu_868` separately in the EU
+firmware build. Conducted power requires measurement at J1 for each band.
+The 2.4 GHz path includes the RFX2401C amplifier.
 
 ## Repo
 
@@ -83,7 +86,6 @@ levels are to be confirmed by measurement.
 | Local library | `hardware/lib.pretty/` and `hardware/lib.3dshapes/`, nickname `OpenRX-Shared` retained by the design; `shared/libs/OpenRX-Shared.3dshapes` is a compatibility link for embedded legacy model paths |
 | Shared library | `hardware/KiCad-Library/`, submodule of [OpenDrone-hw/KiCad-Library](https://github.com/OpenDrone-hw/KiCad-Library), nickname `OpenDrone`; exact component datasheets resolve through the project text variable `OPENDRONE_LIB` |
 | Design rules | `hardware/OpenRX-Mono.kicad_dru` |
-| Firmware target | `firmware/OpenRX Mono LR1121.json`, `firmware/OpenRX Mono LR1121 EU.json` and `firmware/targets_entries.json` |
 
 ## Parts and datasheets
 
@@ -117,7 +119,9 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 | Rev | Date | Change |
 |---|---|---|
-| rev2 | 2026-08-14 | Fab set re-exported and verified. |
+| rev2.2 | 2026-09-15 | Added LCSC fields for placed parts. The PCB title block reads `rev2`. |
+| rev2.1 | 2026-08-14 | Updated renders and schematic PDF. |
+| rev2 | 2026-08-12 | Updated the RFX2401C and SKY13373 3D models. |
 | rev1 | 2026-03-23 | First released OpenRX Mono design. |
 
 ## By task

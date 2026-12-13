@@ -4,8 +4,8 @@ Open-source dual-band (868/915 MHz and 2.4 GHz) ExpressLRS radio control receive
 module with telemetry, for any radio-controlled build: cars, boats, robots and
 aircraft. OpenRX Mono uses an ESP32-C3 and one LR1121 with a 2.4 GHz PA/LNA,
 sub-GHz matching network and a shared U.FL antenna interface.
-It passes the received channels over serial (CRSF) on its RX and TX pads to a
-controller, for example a flight controller or a vehicle or robot controller.
+Over [CRSF](https://www.expresslrs.org/quick-start/receivers/wiring-up/), the
+receiver sends channel data to the controller on TX and receives telemetry on RX.
 
 <p>
 <img src="images/front.png" width="400" alt="OpenRX Mono front" />
@@ -24,17 +24,20 @@ controller, for example a flight controller or a vehicle or robot controller.
 |---|---|
 | Band | 2.4 GHz and sub-GHz |
 | Radio | LR1121 |
-| Antenna | U.FL |
-| Telemetry power | Up to 22 dBm (158 mW) |
+| Antennas | U.FL for ExpressLRS, onboard ceramic for Wi-Fi |
 | Protocol | CRSF |
 | MCU | ESP32-C3 |
 | Input | 5 V pad |
-| Firmware | ExpressLRS |
-| Flashing | Betaflight passthrough or Wi-Fi |
+| Firmware | ExpressLRS ([local targets and power settings](AGENTS.md#firmware)) |
+| Flashing | UART, Betaflight passthrough or Wi-Fi |
 | Dimensions | 10.0 x 17.3 mm |
 | PCB | 6-layer, 1.0 mm |
 
-Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
+## Design files
+
+- [rev2.2 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.2/hardware)
+- [rev2.1 schematic PDF and STEP model](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/tag/rev2.1)
+- [Pinout](AGENTS.md#connectors-and-io) and [parts](AGENTS.md#key-parts)
 
 ## In the line
 
