@@ -61,16 +61,19 @@ switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
 
-ExpressLRS target `Unified_ESP32C3_LR1121_RX`, platform `esp32-c3`, minimum
-version 3.5.0. Upload methods are UART, Wi-Fi and Betaflight passthrough. The
-authoritative GPIO, RF-switch table and power values are in
-`firmware/OpenRX Mono LR1121.json`.
+ExpressLRS target `opendrone.rx_dual.mono` (firmware
+`Unified_ESP32C3_LR1121_RX`, platform `esp32-c3`, minimum version 4.1.0): the
+`Generic C3 LR1121` layout with the board's RF switch table. Upload methods are
+UART, Wi-Fi and Betaflight passthrough. The definition lives in
+[OpenDrone-hw/OpenRX
+`firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware), the
+one source for all OpenRX boards; this repository keeps no copy.
 
-EU build (target key `mono_eu`): `firmware/OpenRX Mono LR1121 EU.json`, the same
-pins with one power level per band: 2.4 GHz chip setting -17 dBm into the
-RFX2401C (5 dBm conducted), 868 MHz chip setting 12 dBm (10 dBm conducted).
-Built with `Regulatory_Domain_EU_CE_2400` and domain `eu_868`. Both conducted
-levels are to be confirmed by measurement.
+EU build (target key `mono_eu`, Incutec releases only): the same pins with one
+power level per band: 2.4 GHz chip setting -17 dBm into the RFX2401C (5 dBm
+conducted), 868 MHz chip setting 12 dBm (10 dBm conducted). Built with
+`Regulatory_Domain_EU_CE_2400` and domain `eu_868`. Both conducted levels are
+to be confirmed by measurement.
 
 ## Repo
 
@@ -83,7 +86,7 @@ levels are to be confirmed by measurement.
 | Local library | `hardware/lib.pretty/` and `hardware/lib.3dshapes/`, nickname `OpenRX-Shared` retained by the design; `shared/libs/OpenRX-Shared.3dshapes` is a compatibility link for embedded legacy model paths |
 | Shared library | `hardware/KiCad-Library/`, submodule of [OpenDrone-hw/KiCad-Library](https://github.com/OpenDrone-hw/KiCad-Library), nickname `OpenDrone`; exact component datasheets resolve through the project text variable `OPENDRONE_LIB` |
 | Design rules | `hardware/OpenRX-Mono.kicad_dru` |
-| Firmware target | `firmware/OpenRX Mono LR1121.json`, `firmware/OpenRX Mono LR1121 EU.json` and `firmware/targets_entries.json` |
+| Firmware target | [OpenDrone-hw/OpenRX `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware) |
 
 ## Parts and datasheets
 
