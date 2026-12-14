@@ -63,19 +63,22 @@ switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
 
-The [local target entries](firmware/targets_entries.json) specify
-`Unified_ESP32C3_LR1121_RX` on `esp32-c3` with `min_version` 3.5.0.
-Check the [upstream device list](https://github.com/ExpressLRS/Targets/blob/master/targets.json)
-for Configurator support.
+ExpressLRS target `opendrone.rx_dual.mono` (firmware
+`Unified_ESP32C3_LR1121_RX`, platform `esp32-c3`, minimum version 4.1.0): the
+`Generic C3 LR1121` layout with the board's RF switch table. Upload methods are
+UART, Wi-Fi and Betaflight passthrough. The definition lives in
+[OpenDrone-hw/OpenRX
+`firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware), the
+one source for all OpenRX boards; this repository keeps no copy.
 
-- [Standard layout](firmware/OpenRX%20Mono%20LR1121.json) (`opendrone.rx_dual.mono`) lists four LR1121 settings per band.
-  Sub-GHz uses 12, 16, 19 or 22 dBm. The 2.4 GHz settings are −12, −9, −6 and −2 dBm.
-- [EU layout](firmware/OpenRX%20Mono%20LR1121%20EU.json) (`opendrone.rx_dual.mono_eu`) sets the LR1121 to
-  12 dBm for sub-GHz and −17 dBm for 2.4 GHz.
+The standard layout lists LR1121 settings of 12, 16, 19 and 22 dBm for
+sub-GHz and −12, −9, −6 and −2 dBm for 2.4 GHz.
 
-Verify `Regulatory_Domain_EU_CE_2400` and `eu_868` separately in the EU
-firmware build. Conducted power requires measurement at J1 for each band.
-The 2.4 GHz path includes the RFX2401C amplifier.
+The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
+(`mono_eu`, Incutec releases only) uses 12 dBm at 868 MHz and −17 dBm
+at 2.4 GHz. The RFX2401C amplifies the 2.4 GHz signal. The conducted power
+targets at J1 are 10 dBm and 5 dBm respectively. Verify both by measurement.
+The EU build uses `Regulatory_Domain_EU_CE_2400` and `eu_868`.
 
 ## Repo
 
@@ -88,6 +91,7 @@ The 2.4 GHz path includes the RFX2401C amplifier.
 | Local library | `hardware/lib.pretty/` and `hardware/lib.3dshapes/`, nickname `OpenRX-Shared` retained by the design; `shared/libs/OpenRX-Shared.3dshapes` is a compatibility link for embedded legacy model paths |
 | Shared library | `hardware/KiCad-Library/`, submodule of [OpenDrone-hw/KiCad-Library](https://github.com/OpenDrone-hw/KiCad-Library), nickname `OpenDrone`; exact component datasheets resolve through the project text variable `OPENDRONE_LIB` |
 | Design rules | `hardware/OpenRX-Mono.kicad_dru` |
+| Firmware target | [OpenDrone-hw/OpenRX `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware) |
 
 ## Parts and datasheets
 

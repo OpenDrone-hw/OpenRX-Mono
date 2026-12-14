@@ -24,19 +24,25 @@ receiver sends channel data to the controller on TX and receives telemetry on RX
 |---|---|
 | Band | 2.4 GHz and sub-GHz |
 | Radio | LR1121 |
-| Antennas | U.FL for ExpressLRS, onboard ceramic for Wi-Fi |
+| Antenna | U.FL (ELRS), ceramic (Wi-Fi) |
+| Telemetry power | Fixed per band in EU firmware |
 | Protocol | CRSF |
 | MCU | ESP32-C3 |
 | Input | 5 V pad |
-| Firmware | ExpressLRS ([local targets and power settings](AGENTS.md#firmware)) |
-| Flashing | UART, Betaflight passthrough or Wi-Fi |
+| Firmware | ExpressLRS |
+| Flashing | Betaflight passthrough or UART |
 | Dimensions | 10.0 x 17.3 mm |
 | PCB | 6-layer, 1.0 mm |
+
+The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
+sets the LR1121 to −17 dBm at 2.4 GHz and 12 dBm at 868 MHz. The RFX2401C
+amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 
 ## Design files
 
 - [rev2.2 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.2/hardware)
 - [rev2.1 schematic PDF and STEP model](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/tag/rev2.1)
+- [ExpressLRS targets and power settings](AGENTS.md#firmware)
 - [Pinout](AGENTS.md#connectors-and-io) and [parts](AGENTS.md#key-parts)
 
 ## In the line
