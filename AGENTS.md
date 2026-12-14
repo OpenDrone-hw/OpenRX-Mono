@@ -36,7 +36,7 @@ unused. LR1121 DIO5/DIO6 drive U4 RXEN/TXEN and DIO7/DIO8 drive U5 V1/V2.
 | 2.4 GHz filter | FL1 | 2450FM07D0034T | C2651081 | |
 | ELRS connector | J1 | U.FL-R-SMT-1(80) | C88374 | |
 | Wi-Fi antenna | AE1 | 2450AT18A100E | C89334 | ESP32-C3 only |
-| Radio TCXO | OSC1 | OW7EL89CENUYO3YLC-32M | C22381772 | 32 MHz |
+| Radio TCXO | OSC1 | OW7EL89CENUYO3YLC-32M | C22381772 | 32 MHz, YXC YSO510TP clipped sine; pin 1 not connected |
 | MCU crystal | X1 | CJ17-400001010B20 | C2875272 | 40 MHz |
 | Status LED | D1 | XL-1010RGBC-WS2812B | C5349953 | |
 
