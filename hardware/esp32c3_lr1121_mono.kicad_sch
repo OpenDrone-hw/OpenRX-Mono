@@ -1496,7 +1496,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:FILTER-SMD_10P-L2.0-W1.6-BL"
+			(property "Footprint" "OpenDrone:FILTER-SMD_10P-L2.0-W1.6-BL"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1507,7 +1507,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/0900PC16J0042001E.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1529,7 +1529,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C19842466"
+			(property "LCSC" "C19842466"
 				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1752,8 +1752,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "AE1"
-				(at -2.794 0 90)
+			(property "Reference" "AE"
+				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1763,7 +1763,7 @@
 				)
 			)
 			(property "Value" "2450AT18A100E"
-				(at -5.334 0 90)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1772,7 +1772,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:ANT-SMD_L3.2-W1.6"
+			(property "Footprint" "OpenDrone:ANT-SMD_L3.2-W1.6"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1783,7 +1783,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/RF-Antenna_JOHANSON_2450AT18A100E_2450AT18A100E_C89334.html"
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/2450AT18A100E.pdf"
 				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1805,19 +1805,8 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C89334"
-				(at 0 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
 			(property "LCSC" "C89334"
-				(at 92.71 77.47 0)
+				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1876,12 +1865,10 @@
 						(type none)
 					)
 				)
-			)
-			(symbol "2450AT18A100E_1_1"
 				(pin unspecified line
 					(at 0 -5.08 90)
 					(length 2.54)
-					(name ""
+					(name "ANT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1899,7 +1886,7 @@
 				(pin unspecified line
 					(at 0 3.81 270)
 					(length 2.54)
-					(name ""
+					(name "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1943,7 +1930,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:FILTER-SMD_4P-L1.0-W0.5-L"
+			(property "Footprint" "OpenDrone:FILTER-SMD_4P-L1.0-W0.5-L"
 				(at 0 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1954,7 +1941,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/C2651081.pdf"
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/2450FM07D0034T.pdf"
 				(at 0 -22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1998,19 +1985,8 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C2651081"
+			(property "LCSC" "C2651081"
 				(at 0 -30.48 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part_1" "C2651081"
-				(at 0 -35.56 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2144,7 +2120,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:CRYSTAL-SMD_4P-L1.6-W1.2-BL"
+			(property "Footprint" "OpenDrone:CRYSTAL-SMD_4P-L1.6-W1.2-BL"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2155,7 +2131,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/CJ17-400001010B20.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2177,7 +2153,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C2875272"
+			(property "LCSC" "C2875272"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2382,7 +2358,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/LR1121IMLTRT.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2404,7 +2380,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C7498014"
+			(property "LCSC" "C7498014"
 				(at -2.54 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3221,7 +3197,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:QFN-16_L3.0-W3.0-P0.50-BL-EP1.7"
+			(property "Footprint" "OpenDrone:QFN-16_L3.0-W3.0-P0.50-BL-EP1.7"
 				(at 0 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3232,7 +3208,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/RF-Transceiver-ICs_SKYWORKS_RFX2401C_RFX2401C_C19213.html"
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/RFX2401C.pdf"
 				(at 0 -24.13 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3254,7 +3230,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C19213"
+			(property "LCSC" "C19213"
 				(at 0 -26.67 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3612,7 +3588,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:QFN-12_EP_2x2_Pitch0.5mm"
+			(property "Footprint" "OpenDrone:QFN-12_EP_2x2_Pitch0.5mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3623,7 +3599,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/SKY13373-460LF.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3635,6 +3611,17 @@
 				)
 			)
 			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C150853"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3920,7 +3907,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
+			(property "Footprint" "OpenDrone:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3931,7 +3918,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/TLV75533PDQNR.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3953,7 +3940,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C2861882"
+			(property "LCSC" "C2861882"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4106,7 +4093,7 @@
 					)
 				)
 			)
-			(property "Footprint" "OpenRX-Shared:LED-SMD_4P-L1.0-W1.0-TL_XL-1010RGBC-WS2812B"
+			(property "Footprint" "OpenDrone:LED-SMD_4P-L1.0-W1.0-TL_XL-1010RGBC-WS2812B"
 				(at 0 -16.51 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4117,7 +4104,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "${OPENDRONE_LIB}/datasheet/XL-1010RGBC-WS2812B.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4139,7 +4126,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C5349953"
+			(property "LCSC" "C5349953"
 				(at 0 -19.05 0)
 				(show_name no)
 				(do_not_autoplace no)
