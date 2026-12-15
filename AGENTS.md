@@ -4,6 +4,8 @@ Open-source dual-band ExpressLRS receiver. An ESP32-C3 controls one LR1121;
 2.4 GHz and sub-GHz RF paths share one U.FL antenna through an RF switch. A
 separate ceramic antenna serves the ESP32-C3 Wi-Fi interface.
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 ## Architecture
 
 The ESP32-C3 (U1) runs ExpressLRS, communicates over UART0/CRSF, and drives the
