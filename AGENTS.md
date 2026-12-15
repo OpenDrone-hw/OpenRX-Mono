@@ -46,13 +46,15 @@ unused. LR1121 DIO5/DIO6 drive U4 RXEN/TXEN and DIO7/DIO8 drive U5 V1/V2.
 
 | Pad | Net | ESP32-C3 | Function |
 |---|---|---|---|
-| RX (TP1) | U0RXD | GPIO20 | CRSF serial input |
-| TX (TP2) | U0TXD | GPIO21 | CRSF telemetry output |
+| RX (TP1) | U0RXD | GPIO20 | CRSF telemetry from the controller |
+| TX (TP2) | U0TXD | GPIO21 | CRSF channel data to the controller |
 | 5V (TP3) | +5V | - | Supply input |
 | GND (TP4) | GND | - | Ground |
 | BOOT (TP5) | BOOT | GPIO9 | UART download mode when held low at power-up |
 
-Radio SPI is SCK/MOSI/MISO on GPIO6/4/5; NSS/RST/BUSY/DIO1 are GPIO7/2/3/1.
+Radio SPI uses GPIO6/4/5 for SCK/MOSI/MISO and GPIO7 for NSS (LR1121 DIO1).
+Reset and BUSY use GPIO2 and GPIO3. The interrupt on GPIO1 is LR1121 DIO9,
+called `radio_dio1` in the ExpressLRS layout.
 The RGB status LED is GPIO8 in GRB order.
 
 ## Layout rules
@@ -71,11 +73,14 @@ UART, Wi-Fi and Betaflight passthrough. The definition lives in
 `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware), the
 one source for all OpenRX boards; this repository keeps no copy.
 
-EU build (target key `mono_eu`, Incutec releases only): the same pins with one
-power level per band: 2.4 GHz chip setting -17 dBm into the RFX2401C (5 dBm
-conducted), 868 MHz chip setting 12 dBm (10 dBm conducted). Built with
-`Regulatory_Domain_EU_CE_2400` and domain `eu_868`. Both conducted levels are
-to be confirmed by measurement.
+The standard layout lists LR1121 settings of 12, 16, 19 and 22 dBm for
+sub-GHz and -12, -9, -6 and -2 dBm for 2.4 GHz.
+
+The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
+(`mono_eu`, Incutec releases only) uses 12 dBm at 868 MHz and -17 dBm
+at 2.4 GHz. The RFX2401C amplifies the 2.4 GHz signal. The conducted power
+targets at J1 are 10 dBm and 5 dBm respectively.
+The EU build uses `Regulatory_Domain_EU_CE_2400` and `eu_868`.
 
 ## Repo
 
@@ -122,7 +127,9 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 | Rev | Date | Change |
 |---|---|---|
-| rev2 | 2026-08-14 | Fab set re-exported and verified. |
+| rev2.2 | 2026-09-15 | Added LCSC fields for placed parts. The PCB title block reads `rev2`. |
+| rev2.1 | 2026-08-14 | Fab set re-exported and verified. Updated renders and schematic PDF. |
+| rev2 | 2026-08-12 | Updated the RFX2401C and SKY13373 3D models. |
 | rev1 | 2026-03-23 | First released OpenRX Mono design. |
 
 ## By task
