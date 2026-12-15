@@ -25,17 +25,17 @@ receiver sends channel data to the controller on TX and receives telemetry on RX
 | Band | 2.4 GHz and sub-GHz |
 | Radio | LR1121 |
 | Antenna | U.FL (ELRS), ceramic (Wi-Fi) |
-| Telemetry power | Fixed per band in EU firmware |
+| Telemetry power | Up to 22 dBm LR1121 sub-GHz setting, fixed per band in EU firmware |
 | Protocol | CRSF |
 | MCU | ESP32-C3 |
 | Input | 5 V pad |
 | Firmware | ExpressLRS |
-| Flashing | Betaflight passthrough or UART |
+| Flashing | Betaflight passthrough, Wi-Fi or UART |
 | Dimensions | 10.0 x 17.3 mm |
 | PCB | 6-layer, 1.0 mm |
 
 The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
-sets the LR1121 to −17 dBm at 2.4 GHz and 12 dBm at 868 MHz. The RFX2401C
+sets the LR1121 to -17 dBm at 2.4 GHz and 12 dBm at 868 MHz. The RFX2401C
 amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 
 ## Design files
