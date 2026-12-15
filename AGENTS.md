@@ -128,7 +128,7 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 | Rev | Date | Change |
 |---|---|---|
 | rev2.2 | 2026-09-15 | Added LCSC fields for placed parts. The PCB title block reads `rev2`. |
-| rev2.1 | 2026-08-14 | Updated renders and schematic PDF. |
+| rev2.1 | 2026-08-14 | Fab set re-exported and verified. Updated renders and schematic PDF. |
 | rev2 | 2026-08-12 | Updated the RFX2401C and SKY13373 3D models. |
 | rev1 | 2026-03-23 | First released OpenRX Mono design. |
 
