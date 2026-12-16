@@ -30,7 +30,7 @@ receiver sends channel data to the controller on TX and receives telemetry on RX
 | MCU | ESP32-C3 |
 | Input | 5 V pad |
 | Firmware | ExpressLRS |
-| Flashing | Betaflight passthrough, Wi-Fi or UART |
+| Flashing | Betaflight passthrough or UART |
 | Dimensions | 10.0 x 17.3 mm |
 | PCB | 6-layer, 1.0 mm |
 
