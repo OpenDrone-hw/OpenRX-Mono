@@ -5469,7 +5469,7 @@
 		)
 		(uuid "58b5b19a-64dd-4ca2-863b-24b916a9e54e")
 	)
-	(text_box "50 Ohm matching pi filter as per ESP schematic checklist.\nExact components TBD\nUse RF grade components here"
+	(text_box "50 Ohm matching pi filter as per ESP schematic checklist.\nFitted: L4 2.5 nH, C29 and C30 1.2 pF\nUse RF grade components here"
 		(exclude_from_sim no)
 		(at 237.49 59.1947 0)
 		(size 24.13 14.1714)
