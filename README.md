@@ -31,7 +31,7 @@ receiver sends channel data to the controller on TX and receives telemetry on RX
 | Input | 5 V pad |
 | Firmware | ExpressLRS |
 | Flashing | Betaflight passthrough or UART |
-| Dimensions | 10.0 x 17.3 mm |
+| Dimensions | 10.6 x 17.6 mm |
 | PCB | 6-layer, 1.0 mm |
 
 The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
@@ -40,8 +40,8 @@ amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 
 ## Design files
 
-- [rev2.2 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.2/hardware)
-- [rev2.1 schematic PDF and STEP model](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/tag/rev2.1)
+- [rev2.3 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.3/hardware)
+- [rev2.3 schematic PDF and STEP model](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/tag/rev2.3)
 - [ExpressLRS targets and power settings](AGENTS.md#firmware)
 - [Pinout](AGENTS.md#connectors-and-io) and [parts](AGENTS.md#key-parts)
 
