@@ -57,8 +57,8 @@ The RGB status LED is GPIO8 in GRB order.
 
 ## Layout rules
 
-Preserve both controlled-impedance RF paths, the ground-via fences around the
-front end, and the Wi-Fi antenna keepout. Keep the LR1121, IPD, PA/LNA, RF
+Preserve both controlled-impedance RF paths and the ground-via fences around
+the front end. Keep the LR1121, IPD, PA/LNA, RF
 switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
