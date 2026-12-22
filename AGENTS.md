@@ -75,7 +75,7 @@ The standard layout lists LR1121 settings of 12, 16, 19 and 22 dBm for
 sub-GHz and -12, -9, -6 and -2 dBm for 2.4 GHz.
 
 The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
-(`mono_eu`, Incutec releases only) uses 12 dBm at 868 MHz and -17 dBm
+(`mono_eu`, certification test build, not shipped) uses 12 dBm at 868 MHz and -17 dBm
 at 2.4 GHz. The RFX2401C amplifies the 2.4 GHz signal. The conducted power
 targets at J1 are 10 dBm and 5 dBm respectively.
 The EU build uses `Regulatory_Domain_EU_CE_2400` and `eu_868`.
