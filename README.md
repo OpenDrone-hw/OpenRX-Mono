@@ -34,12 +34,15 @@ receiver sends channel data to the controller on TX and receives telemetry on RX
 | Dimensions | 10.6 x 17.6 mm |
 | PCB | 6-layer, 1.0 mm |
 
-The receiver ships with the standard ExpressLRS defaults: 2.4 GHz ISM, and
-915 MHz (FCC) for the 900 MHz band. Set the region of your country in ExpressLRS.
+One firmware target serves every region. Choose the region when you flash
+ExpressLRS:
 
-The [EU target](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets-incutec.json)
-is a test build for certification, not what ships. It sets the LR1121 to -17 dBm at 2.4 GHz and 12 dBm at 868 MHz. The RFX2401C
-amplifies the 2.4 GHz signal before it reaches the U.FL connector.
+| Region | 2.4 GHz | 900 MHz band |
+|---|---|---|
+| EU | LBT (`Regulatory_Domain_EU_CE_2400`) | EU868 |
+| US | ISM (`Regulatory_Domain_ISM_2400`) | FCC915 |
+
+The RFX2401C amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 
 ## Design files
 
