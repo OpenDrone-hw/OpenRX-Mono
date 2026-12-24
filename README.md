@@ -44,6 +44,9 @@ ExpressLRS:
 
 The RFX2401C amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 
+Receiver and transmitter must run the same major version of ExpressLRS: 4.x does
+not connect to 3.x ([ExpressLRS](https://www.expresslrs.org/faq/)).
+
 ## Design files
 
 - [rev2.3 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.3/hardware)
