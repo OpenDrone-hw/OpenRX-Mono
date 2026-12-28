@@ -49,9 +49,9 @@ not connect to 3.x ([ExpressLRS](https://www.expresslrs.org/faq/)).
 
 ## Design files
 
-- [rev2.3 KiCad source](https://github.com/OpenDrone-hw/OpenRX-Mono/tree/rev2.3/hardware)
-- [rev2.3 schematic PDF and STEP model](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/tag/rev2.3)
-- [ExpressLRS targets and power settings](AGENTS.md#firmware)
+- [KiCad source](hardware/)
+- [Latest release](https://github.com/OpenDrone-hw/OpenRX-Mono/releases/latest), with schematic PDF and STEP model
+- [ExpressLRS target](AGENTS.md#firmware)
 - [Pinout](AGENTS.md#connectors-and-io) and [parts](AGENTS.md#key-parts)
 
 ## In the line
