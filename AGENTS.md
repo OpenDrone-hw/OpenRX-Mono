@@ -63,22 +63,10 @@ switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
 
-ExpressLRS target `opendrone.rx_dual.mono` (firmware
-`Unified_ESP32C3_LR1121_RX`, platform `esp32-c3`, minimum version 4.1.0): the
-`Generic C3 LR1121` layout with the board's RF switch table. Upload methods are
-UART, Wi-Fi and Betaflight passthrough. The definition lives in
-[OpenDrone-hw/OpenRX
-`firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware), the
-one source for all OpenRX boards; this repository keeps no copy.
-
-The standard layout lists LR1121 settings of 12, 16, 19 and 22 dBm for
-sub-GHz and -12, -9, -6 and -2 dBm for 2.4 GHz.
-
-The region is a build option of the same target: `Regulatory_Domain_EU_CE_2400`
-with `eu_868` in the EU, `Regulatory_Domain_ISM_2400` with `fcc_915` in the US.
-The RFX2401C amplifies the 2.4 GHz signal. The ExpressLRS tools list the target
-once [ExpressLRS/Targets pull request 280](https://github.com/ExpressLRS/Targets/pull/280)
-is merged.
+ExpressLRS target `opendrone.rx_dual.mono`, defined in
+[OpenRX `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware): the
+upstream layout `Generic C3 LR1121`, with pins and power, and the RF switch table
+of this board. Regions: [README](README.md#specifications).
 
 ## Repo
 
@@ -87,11 +75,10 @@ is merged.
 | Maintainer | @bastian2001 |
 | KiCad project | `hardware/OpenRX-Mono.kicad_pro` |
 | Root schematic | `hardware/OpenRX-Mono.kicad_sch`; radio/core sheet `hardware/esp32c3_lr1121_mono.kicad_sch` |
-| Board | `hardware/OpenRX-Mono.kicad_pcb`, 6 layers, 1.0 mm |
-| Local library | `hardware/lib.pretty/` and `hardware/lib.3dshapes/`, nickname `OpenRX-Shared` retained by the design; `shared/libs/OpenRX-Shared.3dshapes` is a compatibility link for embedded legacy model paths |
+| Board | `hardware/OpenRX-Mono.kicad_pcb` |
+| Local library | `hardware/lib.pretty/` and `hardware/lib.3dshapes/`, nickname `OpenRX-Shared`; `shared/libs/` keeps old model paths working |
 | Shared library | `hardware/KiCad-Library/`, submodule of [OpenDrone-hw/KiCad-Library](https://github.com/OpenDrone-hw/KiCad-Library), nickname `OpenDrone`; exact component datasheets resolve through the project text variable `OPENDRONE_LIB` |
 | Design rules | `hardware/OpenRX-Mono.kicad_dru` |
-| Board setup | 0.09 mm clearance and track, via 0.35 on 0.20 drill |
 | Firmware target | [OpenDrone-hw/OpenRX `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware) |
 
 ## Environment
@@ -102,23 +89,10 @@ kicad-cli pcb drc --schematic-parity --refill-zones hardware/OpenRX-Mono.kicad_p
 kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenRX-Mono.net hardware/OpenRX-Mono.kicad_sch
 ```
 
-This board has no board-specific scripts; any it gets go in a `tools` folder under `hardware`.
-
 ## Rules
 
 The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules) apply. Only what differs for this board is listed here.
 
 ## Revisions
 
-| Rev | Date | Change |
-|---|---|---|
-| rev2.3 | 2026-12-20 | Left OSC1 pin 1 (NC) floating instead of on GND. Outline 10.6 x 17.6 mm: 0.3 mm added on the top, left and right edges, the castellated edge unchanged. Removed footprint silkscreen except the D1 and OSC1 pin-1 dots. |
-| rev2.2 | 2026-09-15 | Added LCSC fields for placed parts. The PCB title block reads `rev2`. |
-| rev2.1 | 2026-08-14 | Fab set re-exported. Updated renders and schematic PDF. |
-| rev2 | 2026-08-12 | Updated the RFX2401C and SKY13373 3D models. |
-| rev1 | 2026-03-23 | First released OpenRX Mono design. |
-
-## By task
-
-- Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenRX-Mono.kicad_pcb --outdir images`, KiCad closed.
-- After a board change, list what is now stale (README renders, release, web board art and 3D, production pack): `python3 <hardware-tooling>/hardware/derived_check.py .`; outputs, their sources and the command that regenerates each are in `derived.json`.
+Per revision, with what changed: [releases](https://github.com/OpenDrone-hw/OpenRX-Mono/releases).
