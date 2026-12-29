@@ -57,9 +57,10 @@ not connect to 3.x ([ExpressLRS](https://www.expresslrs.org/faq/)).
 | Official release | None yet. [ExpressLRS does not list the receiver](https://github.com/ExpressLRS/Targets/pull/280) |
 | Our target file | [targets.json](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets.json), target `opendrone.rx_dual.mono` |
 
-The receiver comes flashed. To update, build ExpressLRS with our target file,
+The receiver comes flashed, you don't have to update to fly. ExpressLRS
+Configurator can't update it, because ExpressLRS does not list it yet. If you
+build ExpressLRS yourself, add our target file to its list
 [like this](https://github.com/OpenDrone-hw/OpenRX/blob/main/AGENTS.md#expresslrs-targets).
-Once ExpressLRS lists the receiver, use its own Configurator.
 
 ## Design files
 
