@@ -63,10 +63,11 @@ switch and U.FL interconnects short; do not disturb the exposed-pad via arrays.
 
 ## Firmware
 
-ExpressLRS target `opendrone.rx_dual.mono`, defined in
+ExpressLRS. Version, target and how to update: [README](README.md#firmware), the
+one place. The target file is in
 [OpenRX `firmware/`](https://github.com/OpenDrone-hw/OpenRX/tree/main/firmware): the
 upstream layout `Generic C3 LR1121`, with pins and power, and the RF switch table
-of this board. Regions: [README](README.md#specifications).
+of this receiver. Regions: [README](README.md#specifications).
 
 ## Repo
 
