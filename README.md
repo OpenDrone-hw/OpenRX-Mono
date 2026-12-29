@@ -47,6 +47,21 @@ The RFX2401C amplifies the 2.4 GHz signal before it reaches the U.FL connector.
 Receiver and transmitter must run the same major version of ExpressLRS: 4.x does
 not connect to 3.x ([ExpressLRS](https://www.expresslrs.org/faq/)).
 
+## Firmware
+
+| | |
+|---|---|
+| Firmware | [ExpressLRS](https://github.com/ExpressLRS/ExpressLRS) |
+| Ships with | [4.1.0](https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0) |
+| Newest tested | 4.1.0 |
+| Official release | None yet. [ExpressLRS does not list the receiver](https://github.com/ExpressLRS/Targets/pull/280) |
+| Our target file | [targets.json](https://github.com/OpenDrone-hw/OpenRX/blob/main/firmware/targets.json), target `opendrone.rx_dual.mono` |
+
+The receiver comes flashed, you don't have to update to fly. ExpressLRS
+Configurator can't update it, because ExpressLRS does not list it yet. If you
+build ExpressLRS yourself, add our target file to its list
+[like this](https://github.com/OpenDrone-hw/OpenRX/blob/main/AGENTS.md#expresslrs-targets).
+
 ## Design files
 
 - [KiCad source](hardware/)
